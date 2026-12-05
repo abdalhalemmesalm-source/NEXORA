@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Learn(){return <main className="container page"><div className="eyebrow">NEXORA LEARN</div><h1>تعلّم بخطوات عملية</h1><p className="lead">مساحة الدروس والأدلة قيد البناء. ابدأ من مكتبة المقالات وأدوات الذكاء الاصطناعي.</p><div className="heroBtns"><Link className="btn primary" href="/articles">استكشف المقالات</Link><Link className="btn" href="/tools">جرّب الأدوات</Link></div></main>}

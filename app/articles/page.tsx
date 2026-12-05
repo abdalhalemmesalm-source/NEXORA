@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { getDb } from "@/lib/mongodb";
+export const dynamic="force-dynamic";
+export default async function Articles(){let posts:any[]=[];try{posts=await (await getDb()).collection("articles").find({published:true}).sort({createdAt:-1}).toArray()}catch{}
+return <main className="container page"><div className="eyebrow">KNOWLEDGE HUB</div><h1>مكتبة المعرفة</h1><p className="lead">أفكار ومعلومات وأدلة عملية تساعدك على اكتشاف المزيد.</p><div className="grid" style={{marginTop:35}}>{posts.map(p=><Link className="card" href={`/articles/${p.slug}`} key={p._id.toString()}><div className="tag">{p.category}</div><h3>{p.title}</h3><p>{p.excerpt}</p></Link>)}{!posts.length&&<div className="card"><h3>لا توجد مقالات منشورة بعد</h3><p>أضف محتوى من لوحة الإدارة بعد تجهيز قاعدة البيانات.</p></div>}</div></main>}

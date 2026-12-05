@@ -1,0 +1,3 @@
+import {getCurrentUser} from "@/lib/auth";import {getDb} from "@/lib/mongodb";import {redirect} from "next/navigation";import {AdminClient} from "./admin-client";
+export const dynamic="force-dynamic";
+export default async function Admin(){const user=await getCurrentUser();if(!user||user.role!=="admin")redirect("/login");const posts=await (await getDb()).collection("articles").find({}).sort({createdAt:-1}).toArray();return <main className="container page"><div className="eyebrow">CONTROL CENTER</div><h1>لوحة إدارة NEXORA</h1><p className="muted">إدارة المقالات المنشورة على المنصة.</p><AdminClient initial={posts.map(p=>({slug:p.slug,title:p.title,category:p.category,excerpt:p.excerpt,body:p.body,published:p.published}))}/></main>}

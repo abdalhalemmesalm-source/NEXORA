@@ -1,0 +1,4 @@
+import { notFound } from "next/navigation";
+import { getDb } from "@/lib/mongodb";
+export const dynamic="force-dynamic";
+export default async function Article({params}:{params:{slug:string}}){let p:any=null;try{p=await (await getDb()).collection("articles").findOne({slug:params.slug,published:true})}catch{}if(!p)notFound();return <main className="container page"><article className="article"><div className="tag">{p.category}</div><h1>{p.title}</h1><p className="muted">{p.excerpt}</p><div className="articleBody">{p.body}</div><div className="notice" style={{marginTop:35}}>المحتوى لأغراض المعرفة العامة، ولا يغني عن استشارة المختصين عند الحاجة.</div></article></main>}

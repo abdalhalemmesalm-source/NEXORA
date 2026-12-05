@@ -1,0 +1,3 @@
+import {NextResponse} from "next/server";import {z} from "zod";import bcrypt from "bcryptjs";import {getDb} from "@/lib/mongodb";import {createSession} from "@/lib/auth";
+const schema=z.object({email:z.string().email(),password:z.string().min(1)});
+export async function POST(req:Request){try{const {email,password}=schema.parse(await req.json());const user=await (await getDb()).collection("users").findOne({email:email.toLowerCase()});if(!user||!await bcrypt.compare(password,user.passwordHash))return NextResponse.json({error:"البريد أو كلمة المرور غير صحيحة."},{status:401});await createSession(user._id.toString());return NextResponse.json({ok:true})}catch{return NextResponse.json({error:"تعذر تسجيل الدخول."},{status:400})}}
